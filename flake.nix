@@ -25,6 +25,7 @@
       ];
 
       flake.overlays.myMkShell = import ./nixpkgs/myMkShell/overlay.nix;
+      flake.overlays.myCIScripts = import ./nixpkgs/myCIScripts/overlay.nix;
 
       perSystem =
         {
@@ -45,8 +46,11 @@
 
           treefmt = {
             projectRootFile = "flake.nix";
-            programs.nixfmt.enable = pkgs.lib.meta.availableOn pkgs.stdenv.buildPlatform pkgs.nixfmt.compiler;
-            programs.nixfmt.package = pkgs.nixfmt;
+            programs.nixfmt = {
+              enable = pkgs.lib.meta.availableOn pkgs.stdenv.buildPlatform pkgs.nixfmt.compiler;
+              package = pkgs.nixfmt;
+              excludes = [ "**/myMkShell/default.nix" ];
+            };
           };
         };
     };

@@ -1,0 +1,15 @@
+[formatter.nix]
+includes = ["*.nix"]
+excludes = ["**/myMkShell/default.nix"]
+
+[formatter.bash]
+includes = ["*.sh"]
+excludes = ["**/myMkShell/default.nix", "**/angels_*.sh"]
+
+[formatter.python]
+includes = ["*.py"]
+excludes = ["**/myMkShell/default.nix"]
+
+[formatter.markdown]
+includes = ["*.md"]
+excludes = ["**/myMkShell/default.nix"]
