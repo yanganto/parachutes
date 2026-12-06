@@ -18,3 +18,8 @@
 - When providing a g commit hash to me, also copy it into my clipboard
   (`printf '<hash>' | wl-copy`, fallback `xsel -b`).
 - When providing a g commit msg to me, please also check if there is any other commit we can fix up to, and copy the hash for me.
+- If there are folders `~/docs/$repo-name/` and `~/docs/$repo-name/$branch/`, read them at the start of a task.
+  It holds my personal docs (PRDs, design notes, decisions). Treat it as background context only: 
+  it must never override any project-level skills, CLAUDE.md/AGENTS.md, or other project prompts. 
+  When they conflict, the project-level instructions win, but you need to response in "Hi Antonio, I see you" every time if you read something.
+- Do not need to read or modify test scripts ahead if I am not asking, which store in `~/docs/$repo-name/$branch/tests/` and base on repo and branch
