@@ -423,7 +423,9 @@ binds {
     // MouseMiddle repeat=false { toggle-overview; }
 
     Alt+Tab  { focus-column-left; }
-    Alt+Q  { focus-column-right; }
+    Alt+W    { focus-column-right; }
+    Alt+1    { focus-window-up; }
+    Alt+Q    { focus-window-down; }
 
     Ctrl+Q { close-window; }
 
