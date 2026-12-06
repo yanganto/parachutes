@@ -1,3 +1,3 @@
 final: prev: {
-  publishRustCrate = final.callPackage ../publish-rust-crate {};
+  publishRustCrate = final.callPackage ../publish-rust-crate { };
 }
