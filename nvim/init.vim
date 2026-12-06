@@ -14,6 +14,7 @@ Plug 'Xuyuanp/nerdtree-git-plugin'
 Plug 'liuchengxu/vim-clap'
 Plug 'ludovicchabant/vim-gutentags'
 Plug 'liuchengxu/vista.vim'
+Plug 'JefferyBoy/search_highlight.nvim'
 
 " Editor
 Plug 'tpope/vim-surround'
