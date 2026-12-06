@@ -1,6 +1,7 @@
 {
   packageOverrides = pkgs: rec {
     myMkShell = pkgs.callPackage ./myMkShell { };
+    myCIScripts = pkgs.callPackage ./myCIScripts { };
     nix-folder2channel = pkgs.callPackage ./nix-folder2channel { };
     nvidia-xrun = pkgs.callPackage ./nvidia-xrun {
       inherit (pkgs.linuxPackages) nvidia_x11 bbswitch;

@@ -25,6 +25,7 @@
       ];
 
       flake.overlays.myMkShell = import ./nixpkgs/myMkShell/overlay.nix;
+      flake.overlays.myCIScripts = import ./nixpkgs/myCIScripts/overlay.nix;
 
       perSystem =
         {
