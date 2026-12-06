@@ -59,9 +59,10 @@ if !attrs ? name then
 else
   let
     myScripts = attrs.myScripts or [ ];
+    myScriptPrompt = attrs.myScriptPrompt or true;
   in
   mkShell (
-    (builtins.removeAttrs attrs [ "myScripts" ])
+    (builtins.removeAttrs attrs [ "myScripts" "myScriptPrompt" ])
     // {
       buildInputs = (attrs.buildInputs or [ ]) ++ myScripts;
       shellHook = ''
@@ -69,7 +70,7 @@ else
         ${PROMPT}
         ${attrs.shellHook or ""}
       ''
-      + lib.optionalString (myScripts != [ ]) ''
+      + lib.optionalString (myScriptPrompt && myScripts != [ ]) ''
         echo "Scripts:"
         ${builtins.concatStringsSep "\n" (map formatScript myScripts)}
       '';
