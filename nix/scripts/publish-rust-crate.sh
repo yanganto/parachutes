@@ -7,15 +7,15 @@ set -euo pipefail
 usage() {
   cat << 'EOF'
 Usage:
-  publish-crate <TOKEN> <CRATE_NAME> [CRATE_NAME...]
+  publish-rust-crate <TOKEN> <CRATE_NAME> [CRATE_NAME...]
 
 Arguments:
   TOKEN         crates.io API token
   CRATE_NAME    one or more crate names to publish (published in order with 10s interval)
 
 Example:
-  publish-crate XXXXX my_crate
-  publish-crate XXXXX crate_a crate_b crate_c
+  publish-rust-crate XXXXX my_crate
+  publish-rust-crate XXXXX crate_a crate_b crate_c
 
 Requires: cargo
 EOF

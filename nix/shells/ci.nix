@@ -4,11 +4,13 @@
   ...
 }:
 let
-  publish-crate = pkgs.writeShellScriptBin "publish-crate" (lib.readFile ../scripts/publish-crate.sh);
+  publish-rust-crate = pkgs.writeShellScriptBin "publish-rust-crate" (
+    lib.readFile ../scripts/publish-rust-crate.sh
+  );
 in
 pkgs.myMkShell {
   name = "ci";
-  myScripts = [ publish-crate ];
+  myScripts = [ publish-rust-crate ];
   nativeBuildInputs = with pkgs; [
     rustup
     cargo
