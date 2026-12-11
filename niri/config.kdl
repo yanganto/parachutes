@@ -427,6 +427,14 @@ binds {
     Alt+1    { focus-window-up; }
     Alt+Q    { focus-window-down; }
 
+    Alt+Escape { move-workspace-to-monitor-next; }
+    Alt+F1 { set-column-width "100%"; }
+    Alt+F2 { set-column-width "50%"; }
+    Alt+F3 { set-column-width "33.33%"; }
+    Alt+F4 { set-column-width "25%"; }
+    Alt+F5 { set-column-width "20%"; }
+    Shift+Escape { focus-monitor-next; }
+
     Ctrl+Q { close-window; }
 
     Mod+Left  { focus-column-left; }
