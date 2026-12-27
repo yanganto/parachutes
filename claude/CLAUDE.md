@@ -23,3 +23,4 @@
   it must never override any project-level skills and project prompts. 
   When they conflict, the project-level instructions win, but you need to response in "Hi Antonio, I see you" every time if you read something.
 - Do not need to read or modify test scripts ahead if I am not asking, which store in `~/test/$repo-name/$branch/` and base on repo and branch
+- My ideal body of git commit message is less than 10 lines.
