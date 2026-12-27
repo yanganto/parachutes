@@ -1,9 +1,5 @@
 setopt PROMPT_SUBST
 
-if [[ $OSTYPE == darwin* ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-fi
-
 export VIRTUAL_ENV_DISABLE_PROMPT=1
 export ZSH_THEME_GIT_PROMPT_DIRTY="*"
 export HISTFILE=$HOME/.zsh_history
@@ -80,10 +76,6 @@ PS2=$' \e[0;34m%}%B>%{\e[0m%}%b '
 MSG=""
 
 if command -v 1password &> /dev/null; then
-    # For pull/push
-    [ -S "$HOME/.1password/agent.sock" ] || MSG="${MSG}\n !! Dont forgot open enable ssh in 1password"
-    export SSH_AUTH_SOCK=$HOME/.1password/agent.sock
-
     # For commit signning
     export GPG_TTY=$(tty)
 fi
@@ -100,14 +92,19 @@ export EDITOR='nvim'
 [ -f ~/.kube/_kubectl ] && source ~/.kube/_kubectl
 
 export GITUI_SSH_KEY_PATH=~/.ssh/id_rsa
-alias gu="nix run github:yanganto/gitui/flake"
+alias gu="gitui"
 alias g="git"
-alias n="npm"
+alias sg="SSH_AUTH_SOCK=$HOME/.1password/agent.sock git"
+alias sgs="SSH_AUTH_SOCK=$HOME/.1password/agent.sock git rebase --exec 'git commit --amend --no-edit -n -S' -i "
 alias gp="git push"
 alias ga="git add"
 alias gc="git commit"
+alias gcf="gc --fixup"
 alias gco="git checkout"
 alias gcp="git cherry-pick"
+alias gra="git rebase --autosquash -i"
+alias gr="git rebase -i"
+alias grc="git rebase --continue"
 
 alias c="cargo"
 alias cb="cargo build"
@@ -119,6 +116,10 @@ alias cr="cargo run"
 alias tg="terragrunt"
 alias tf="terraform"
 alias ta="terraform apply"
+
+alias nd="nix develop"
+alias ndc="nix develop -c cargo check"
+alias nfmt="nix run nixpkgs#nixfmt-rfc-style -- **/*.nix"
 
 typeset -Ag ZI
 typeset -gx ZI[HOME_DIR]="${HOME}/.zi"
@@ -178,7 +179,7 @@ fi
 
 set -o emacs
 fpath=(~/.zsh/functions $fpath)
-neofetch
+freshfetch
 
 if [[ -n "$MSG" ]]; then
     eecho $MSG
