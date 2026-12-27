@@ -18,6 +18,10 @@ if command -v mcfly &> /dev/null; then
     echo "mcfly detected"
     mcfly init zsh > ~/.mcfly.zsh
 fi
+if command -v hyfetch &> /dev/null; then
+    echo "hyfetch  detected"
+    ln hyfetch.json ~/.config/hyfetch.json
+fi
 
 mkdir -p ~/.usr/bin
 ln ./bin/monitor ~/.usr/bin/monitor

@@ -179,7 +179,7 @@ fi
 
 set -o emacs
 fpath=(~/.zsh/functions $fpath)
-freshfetch
+hyfetch
 
 if [[ -n "$MSG" ]]; then
     eecho $MSG
