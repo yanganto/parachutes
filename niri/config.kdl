@@ -312,8 +312,9 @@ layout {
 
 spawn-at-startup "swww-daemon"
 spawn-at-startup "wrapped-bar-rs"
-spawn-at-startup "mako"
+spawn-at-startup "mako" // Lightweight Wayland notification daemon
 spawn-at-startup "swww img ~/.config/leftwm/themes/basic_polybar/background.jpg"
+spawn-at-startup "fcitx5"
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
 // If the client will specifically ask for CSD, the request will be honored.
@@ -411,8 +412,8 @@ binds {
 
     // Example volume keys mappings for PipeWire & WirePlumber.
     // The allow-when-locked=true property makes them work even when the session is locked.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05+"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.05-"; }
     XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
@@ -431,8 +432,11 @@ binds {
     Alt+F1 { set-column-width "100%"; }
     Alt+F2 { set-column-width "50%"; }
     Alt+F3 { set-column-width "33.33%"; }
+    Alt+Shift+F3 { set-column-width "66.66%"; }
     Alt+F4 { set-column-width "25%"; }
+    Alt+Shift+F4 { set-column-width "75%"; }
     Alt+F5 { set-column-width "20%"; }
+    Alt+Shift+F5 { set-column-width "80%"; }
     Shift+Escape { focus-monitor-next; }
 
     Ctrl+Q { close-window; }
