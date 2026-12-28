@@ -119,6 +119,7 @@ alias ta="terraform apply"
 
 alias nd="nix develop"
 alias ndc="nix develop -c cargo check"
+alias nfc="nix flake check"
 alias nfmt="nix run nixpkgs#nixfmt-rfc-style -- **/*.nix"
 
 typeset -Ag ZI
