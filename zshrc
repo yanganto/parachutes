@@ -122,6 +122,8 @@ alias ndc="nix develop -c cargo check"
 alias nfc="nix flake check"
 alias nfmt="nix run nixpkgs#nixfmt-rfc-style -- **/*.nix"
 
+alias oc="opencode"
+
 typeset -Ag ZI
 typeset -gx ZI[HOME_DIR]="${HOME}/.zi"
 typeset -gx ZI[BIN_DIR]="${HOME}/.zi/bin"
