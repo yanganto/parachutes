@@ -62,6 +62,14 @@ Plug 'yanganto/move.vim', {'branch': 'sui-move'}
 Plug 'ekalinin/Dockerfile.vim'
 Plug 'earthly/earthly.vim', { 'branch': 'main' }
 
+
+" Linter
+Plug 'neovim/nvim-lspconfig'
+Plug 'hrsh7th/nvim-compe'
+" Plug 'nvim-lua/completion-nvim'
+Plug 'heavenshell/vim-tslint'
+Plug 'ojroques/nvim-lspfuzzy'
+
 " Helper
 Plug 'yanganto/nvim-translate-byte-literal', {'branch': 'master'}
 Plug 'David-Kunz/gen.nvim'
