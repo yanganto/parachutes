@@ -29,6 +29,10 @@ if command -v niri &> /dev/null; then
         echo "  -- Z13 detected"
         sed -i 's#//Z13: ##g' ~/.config/niri/config.kdl
     fi
+    if [[ $HOSTNAME == "P14S" ]]; then
+        echo "  -- Z13 detected"
+        sed -i 's#//P14S: ##g' ~/.config/niri/config.kdl
+    fi
     ln -s `pwd`/xdg-desktop-portal ~/.config/ 2> /dev/null || echo "  xdg-desktop-portal config already linked"
     ln -s `pwd`/bar-rs ~/.config/ 2> /dev/null || echo "  bar-rs config already linked"
 fi

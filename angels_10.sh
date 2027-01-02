@@ -13,7 +13,7 @@ fi
 
 if command -v fzf &> /dev/null; then
     echo "fzf detected"
-    ln fzf.zsh ~/.fzf.zsh
+    ln fzf.zsh ~/.fzf.zsh 2> /dev/null || echo "  fzf config already linked"
 fi
 
 if command -v zoxide &> /dev/null; then
@@ -26,9 +26,9 @@ if command -v mcfly &> /dev/null; then
 fi
 if command -v hyfetch &> /dev/null; then
     echo "hyfetch  detected"
-    ln hyfetch.json ~/.config/hyfetch.json
+    ln hyfetch.json ~/.config/hyfetch.json 2> /dev/null || echo "  hyfetch config already linked"
 fi
 
 mkdir -p ~/.usr/bin
-ln ./bin/monitor ~/.usr/bin/monitor
-ln ./bin/move ~/.usr/bin/move
+ln ./bin/monitor ~/.usr/bin/monitor 2> /dev/null || echo "  monitor config already linked"
+ln ./bin/move ~/.usr/bin/move 2> /dev/null || echo "  move config already linked"

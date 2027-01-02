@@ -1,4 +1,7 @@
-- Using Rust and Nix for every project, if there is devshell please work with `nix develop -c `.  Please respond in straightforward and in simple English phrases.  
+- When you mention a git hash in our conversation, add its time and make it a hyperlink to the commit, e.g. [d58af8b(29Dec1607)](...), or [d58af8b(1607)](...) if it is today.
+- When doc on a constant try in one line,  e.g. `MAX_PRS: 2  # most fixing PRs in one run`.  Try let the doc less than code.
+- The time format is for our conversation only. In commit messages and PR descriptions, use simple bare short hash.
+- Try Use Rust and Nix for every project, if there is devshell please work with `nix develop -c `.  One time script can use bash and python.
 - Investigate read-only first, and never commit unless I ask
 - Please do every code change follow the linter, you can do `nix develop -c cargo fmt` or `cargo fmt` to double check on the Rust code, but no need on the all project.  Apply linter on the members with code change in the workspace.
 - If asking `g msg w body`, that mean I want a git commit message with body in short for the code change.

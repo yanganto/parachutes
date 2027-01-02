@@ -103,21 +103,28 @@ output "eDP-1" {
     // position x=0 y=618
 
     // With extended monitor
-    // position x=0 y=1080
+    // position x=0 y=1080  // Top-Down
+    // position x=1920 y=0  // Left-Right
 
     // With Left extended monitor
     // position x=1920 y=0
     //Z13: position x=0 y=1080
 
+    // Home
+    // position x=960 y=1080
+
     // With office monitor
     // position x=1720 y=1440
+    // position x=835 y=1440  // TOP DOWN
+    //P14S: position x=1280 y=1080
 
     // small room monitor
     // position x=0 y=1080
 }
 
 output "DP-1" {
-    mode "3440x1440@50.000"
+    //Z13: mode "1920x1080@60.000"
+    //P14S: mode "3440x1440@50.000"
 
     // You can use integer or fractional scale, for example use 1.5 for 150% scale.
     scale 1
@@ -147,7 +154,8 @@ output "DP-2" {
 
 // With extended monitor
 output "HDMI-A-1" {
-    mode "1920x1080@60.000"
+    //Z13: mode "1920x1080@60.000"
+    //P14S: mode "2560x1080@60.000"
     scale 1
     transform "normal"
     position x=0 y=0
@@ -314,7 +322,6 @@ layout {
 spawn-at-startup "swww-daemon"
 spawn-at-startup "wrapped-bar-rs"
 spawn-at-startup "mako" // Lightweight Wayland notification daemon
-spawn-at-startup "swww img ~/.config/leftwm/themes/basic_polybar/background.jpg"
 spawn-at-startup "fcitx5"
 //1password: spawn-at-startup "1password --ozone-platform=wayland --enable-features=UseOzonePlatform"
 
