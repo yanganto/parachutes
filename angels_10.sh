@@ -3,7 +3,13 @@
 echo "===> Angels 10 - Setup Z shell and utils"
 
 rm -rf ~/.zshrc
-ln zshrc ~/.zshrc
+cp zshrc ~/.zshrc
+if command -v niri &> /dev/null; then
+    echo "niri detected"
+    echo "export XDG_CURRENT_DESKTOP=niri" >> ~/.zshrc 
+    echo "export XDG_SESSION_TYPE=wayland" >> ~/.zshrc 
+    echo "alias start-niri=\"systemctl start --user niri.service\"" >> ~/.zshrc 
+fi
 
 if command -v fzf &> /dev/null; then
     echo "fzf detected"

@@ -107,9 +107,10 @@ output "eDP-1" {
 
     // With Left extended monitor
     // position x=1920 y=0
+    //Z13: position x=0 y=1080
 
     // With office monitor
-    position x=1720 y=1440
+    // position x=1720 y=1440
 
     // small room monitor
     // position x=0 y=1080
@@ -315,6 +316,7 @@ spawn-at-startup "wrapped-bar-rs"
 spawn-at-startup "mako" // Lightweight Wayland notification daemon
 spawn-at-startup "swww img ~/.config/leftwm/themes/basic_polybar/background.jpg"
 spawn-at-startup "fcitx5"
+//1password: spawn-at-startup "1password --ozone-platform=wayland --enable-features=UseOzonePlatform"
 
 // Uncomment this line to ask the clients to omit their client-side decorations if possible.
 // If the client will specifically ask for CSD, the request will be honored.

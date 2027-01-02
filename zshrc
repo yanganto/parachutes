@@ -35,14 +35,6 @@ function virtual_env_promp () {
     fi
 }
 
-function 1() {
-    1password --ozone-platform=wayland --enable-features=UseOzonePlatform
-}
-
-function f() {
-    fcitx5 -d -r
-}
-
 function secho() {
     echo -e "\e[38;5;82m[SUCCESS]\e[0m $1"
 }
